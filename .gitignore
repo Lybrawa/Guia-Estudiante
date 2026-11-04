@@ -1,0 +1,22 @@
+# Configuración local/privada del agente (puede contener datos personales o tokens)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Sistema operativo / editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias y builds (ajustar según el stack que elijas en /speckit-plan)
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/

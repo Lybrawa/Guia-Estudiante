@@ -1,0 +1,14 @@
+{
+  "name": "guia-estudiante",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Guía digital para estudiantes (proyecto de Servicio Social), construida con Spec Kit.",
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=12"
+  },
+  "scripts": {
+    "preinstall": "npx only-allow pnpm"
+  }
+}
