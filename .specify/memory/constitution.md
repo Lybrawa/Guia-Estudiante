@@ -90,6 +90,38 @@ protegen lo esencial sin exigir cobertura total.
 **Justificación**: los usuarios finales y los futuros mantenedores son hispanohablantes, y la
 documentación es la base para que el instituto sostenga el sistema.
 
+### VII. Claridad Visual y Mínima Fricción (UI/UX)
+
+Toda interfaz de usuario MUST priorizar la claridad visual, la síntesis y la interacción dinámica
+por encima de bloques extensos de texto:
+
+- **Economía de texto (microcopy)**: los componentes de la interfaz MUST NOT contener párrafos
+  explicativos largos. Etiquetas, instrucciones y mensajes MUST ser directos y concisos: máximo
+  2 líneas por bloque informativo, usando viñetas o indicadores clave en lugar de prosa.
+- **Jerarquía visual sobre textual**: siempre que sea posible, la información MUST comunicarse
+  primero con elementos visuales (iconografía semántica, ilustraciones, tarjetas, gráficos o
+  estados de color) antes que con descripciones escritas. Por compatibilidad con el principio I,
+  los íconos y colores MUST NOT ser el único medio de transmitir información: todo ícono funcional
+  lleva etiqueta visible o accesible (`aria-label`) y todo estado de color se acompaña de texto o
+  forma.
+- **Divulgación progresiva**: cada vista MUST mostrar solo la información esencial para la acción
+  inmediata del estudiante. Los detalles secundarios MUST ocultarse bajo demanda (acordeones,
+  modales, pasos guiados o tooltips) y ser accesibles por toque y teclado; el contenido necesario
+  para completar una tarea MUST NOT depender solo de un tooltip activado al pasar el cursor.
+- **Dinamismo y retroalimentación fluida**: las transiciones de estado, cargas y acciones del
+  usuario MUST acompañarse de micro-animaciones suaves y significativas (300 ms o menos como
+  referencia) que guíen la atención sin distraer. Toda animación MUST respetar
+  `prefers-reduced-motion`, reduciéndose o desactivándose cuando el sistema lo indique.
+- **Fricción mínima (1 pantalla = 1 objetivo)**: cada vista o paso MUST tener una sola acción
+  principal evidente, sin saturar la pantalla con varios formularios o decisiones simultáneas.
+- La revisión de cada funcionalidad MUST comprobar estas reglas pantalla por pantalla antes de
+  darla por terminada.
+
+**Justificación**: los estudiantes consultan la guía desde el celular y buscan respuestas
+rápidas; una interfaz visual, breve y guiada reduce la carga cognitiva y aumenta el uso real de
+la guía. Este principio complementa el principio II (simplicidad técnica) aplicándolo a la
+experiencia de usuario.
+
 ## Restricciones del Proyecto
 
 - **Hosting**: el sistema MUST desplegarse en un servicio de hosting pagado que incluya base de
@@ -132,4 +164,4 @@ documentación es la base para que el instituto sostenga el sistema.
   cumplimiento de estos principios. Toda excepción MUST justificarse en la tabla de seguimiento
   de complejidad del `plan.md`; las excepciones al principio IV no se admiten.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-16 | **Last Amended**: 2026-11-16
+**Version**: 1.2.0 | **Ratified**: 2026-11-16 | **Last Amended**: 2026-11-16
