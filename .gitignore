@@ -20,3 +20,6 @@ dist/
 build/
 __pycache__/
 .venv/
+
+# Manual de Procesos Académicos (fuente local, no se publica en el repositorio)
+MANUAL-DE-PROCESOS-MPA.pdf

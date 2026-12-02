@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "datos-mpa.schema.json",
+  "title": "Transcripción del Manual de Procesos Académicos (MPA)",
+  "description": "Formato de los archivos en datos/mpa/. Un archivo por proceso (procesos/NN-slug.json) y uno de rutas (rutas.json). El esquema Zod de src/lib/datos debe ser equivalente.",
+  "oneOf": [
+    { "$ref": "#/$defs/archivoProceso" },
+    { "$ref": "#/$defs/archivoRutas" }
+  ],
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "archivoProceso": {
+      "type": "object",
+      "required": ["proceso", "tramites"],
+      "additionalProperties": false,
+      "properties": {
+        "proceso": {
+          "type": "object",
+          "required": ["numero", "nombre", "slug"],
+          "additionalProperties": false,
+          "properties": {
+            "numero": { "type": "integer", "minimum": 1, "maximum": 16 },
+            "nombre": { "type": "string", "minLength": 3 },
+            "slug": { "$ref": "#/$defs/slug" }
+          }
+        },
+        "tramites": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/tramite" } }
+      }
+    },
+    "tramite": {
+      "type": "object",
+      "required": ["slug", "nombre", "descripcion", "costo", "plazoTexto", "oficinaInicio", "requisitos", "pasos", "paginaMpa", "estado"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": { "$ref": "#/$defs/slug" },
+        "nombre": { "type": "string", "minLength": 3 },
+        "subproceso": { "type": "string" },
+        "descripcion": { "type": "string", "maxLength": 200 },
+        "textoManual": { "type": "string" },
+        "costo": {
+          "type": "object",
+          "required": ["tipo"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "enum": ["monto", "gratuito", "consultar-caja"] },
+            "soles": { "type": "number", "minimum": 0, "multipleOf": 0.01 },
+            "porcentajeUit": { "type": "number", "exclusiveMinimum": 0 },
+            "anioUit": { "type": "integer", "minimum": 2020 }
+          },
+          "if": { "properties": { "tipo": { "const": "monto" } } },
+          "then": { "required": ["soles"] },
+          "dependentRequired": { "porcentajeUit": ["anioUit"] }
+        },
+        "notasPago": { "type": "string" },
+        "plazoTexto": { "type": "string", "minLength": 3 },
+        "plazoDias": { "type": "integer", "minimum": 0 },
+        "oficinaInicio": { "type": "string", "minLength": 3 },
+        "requisitos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["texto"],
+            "additionalProperties": false,
+            "properties": {
+              "texto": { "type": "string", "minLength": 3 },
+              "condicional": { "type": "boolean", "default": false }
+            }
+          }
+        },
+        "pasos": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["numero", "responsables", "descripcion"],
+            "additionalProperties": false,
+            "properties": {
+              "numero": { "type": "integer", "minimum": 1 },
+              "responsables": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "descripcion": { "type": "string", "minLength": 3 },
+              "decision": { "type": "string" }
+            }
+          }
+        },
+        "paginaMpa": { "type": "integer", "minimum": 1, "maximum": 102 },
+        "estado": { "enum": ["borrador", "pendiente-revision", "publicado", "despublicado"] }
+      }
+    },
+    "archivoRutas": {
+      "type": "object",
+      "required": ["rutas"],
+      "additionalProperties": false,
+      "properties": {
+        "rutas": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ruta" } }
+      }
+    },
+    "ruta": {
+      "type": "object",
+      "required": ["slug", "nombre", "meta", "aprobada", "etapas"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": { "$ref": "#/$defs/slug" },
+        "nombre": { "type": "string", "minLength": 3 },
+        "meta": { "type": "string", "minLength": 3 },
+        "descripcion": { "type": "string", "maxLength": 200 },
+        "aprobada": { "type": "boolean" },
+        "etapas": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["orden", "tramite", "tipo"],
+            "additionalProperties": false,
+            "properties": {
+              "orden": { "type": "integer", "minimum": 1 },
+              "tramite": { "$ref": "#/$defs/slug" },
+              "tipo": { "enum": ["obligatoria", "condicional"] },
+              "condicion": { "type": "string" },
+              "grupoVariante": { "$ref": "#/$defs/slug" },
+              "etiquetaVariante": { "type": "string" }
+            },
+            "allOf": [
+              { "if": { "properties": { "tipo": { "const": "condicional" } } }, "then": { "required": ["condicion"] } },
+              { "dependentRequired": { "grupoVariante": ["etiquetaVariante"] } }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
